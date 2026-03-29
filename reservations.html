@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <link rel="shortcut icon" href="https://scontent.falg6-1.fna.fbcdn.net/v/t39.30808-1/515039799_1277985140706569_8816093103196920892_n.jpg?stp=dst-jpg_s200x200_tt6&_nc_cat=100&ccb=1-7&_nc_sid=2d3e12&_nc_ohc=RJxdvDLUti4Q7kNvwGjhzoB&_nc_oc=AdqSvsX20ijBfrLTNKDzkCXbtVYvJPp2UNb4PHZD4OeZ47GV_i-IMJkn2s3F6EQ3Ibs&_nc_zt=24&_nc_ht=scontent.falg6-1.fna&_nc_gid=GD4Rk70nk4BP0SkRpdRtUQ&_nc_ss=7a32e&oh=00_Afy2zqDlHKMYI0xYV3iKlrXCrcbqpLWfsv-DtFRnqfxEyQ&oe=69CEEAB4" type="image/x-icon">
+
+        
+    <title>Panel Admin - Réservations | Lotfi Paella Élixir</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        paella: {
+                            orange: '#EA580C',
+                            red: '#DC2626',
+                            blue: '#0369A1',
+                            cream: '#FFFBEB',
+                            gold: '#F59E0B'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        .fade-in {
+            animation: fadeIn 0.5s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .status-confirmed { background-color: #DCfce7; color: #166534; }
+        .status-pending { background-color: #FEF3C7; color: #92400E; }
+        .status-cancelled { background-color: #FEE2E2; color: #991B1B; }
+    </style>
+</head>
+<body class="bg-gray-100 font-sans">
+    
+    <!-- Sidebar -->
+    <div class="flex h-screen overflow-hidden">
+        <aside class="w-64 bg-gray-900 text-white flex-shrink-0 hidden md:flex flex-col">
+            <div class="p-6 border-b border-gray-800">
+                <div class="flex items-center space-x-2">
+                    <i data-lucide="shell" class="w-8 h-8 text-paella-orange"></i>
+                    <span class="text-xl font-bold">Admin Panel</span>
+                </div>
+                <p class="text-gray-400 text-sm mt-1">Lotfi Paella Élixir</p>
+            </div>
+            
+            <nav class="flex-1 p-4 space-y-2">
+                <a href="#" class="flex items-center gap-3 px-4 py-3 bg-paella-orange rounded-lg text-white">
+                    <i data-lucide="calendar" class="w-5 h-5"></i>
+                    <span>Réservations</span>
+                </a>
+                <a href="index.html" target="_blank" class="flex items-center gap-3 px-4 py-3 text-gray-400 hover:bg-gray-800 rounded-lg transition">
+                    <i data-lucide="external-link" class="w-5 h-5"></i>
+                    <span>Voir le site</span>
+                </a>
+                <button onclick="clearAllReservations()" class="w-full flex items-center gap-3 px-4 py-3 text-red-400 hover:bg-gray-800 rounded-lg transition">
+                    <i data-lucide="trash-2" class="w-5 h-5"></i>
+                    <span>Tout effacer</span>
+                </button>
+            </nav>
+            
+            <div class="p-4 border-t border-gray-800">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 bg-paella-orange rounded-full flex items-center justify-center">
+                        <i data-lucide="user" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <p class="font-medium">Administrateur</p>
+                        <p class="text-xs text-gray-400">En ligne</p>
+                    </div>
+                </div>
+            </div>
+        </aside>
+        
+        <!-- Main Content -->
+        <div class="flex-1 flex flex-col overflow-hidden">
+            <!-- Header -->
+            <header class="bg-white shadow-sm border-b px-6 py-4 flex justify-between items-center">
+                <div class="flex items-center gap-4">
+                    <button onclick="toggleMobileMenu()" class="md:hidden p-2 text-gray-600">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                    <h1 class="text-2xl font-bold text-gray-900">Gestion des Réservations</h1>
+                </div>
+                
+                <div class="flex items-center gap-4">
+                    <div class="relative">
+                        <input type="text" id="search-input" placeholder="Rechercher..." 
+                               class="pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:border-paella-orange outline-none w-64"
+                               onkeyup="filterReservations()">
+                        <i data-lucide="search" class="w-5 h-5 text-gray-400 absolute left-3 top-2.5"></i>
+                    </div>
+                    <button onclick="exportReservations()" class="flex items-center gap-2 px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition">
+                        <i data-lucide="download" class="w-4 h-4"></i>
+                        <span class="hidden sm:inline">Exporter CSV</span>
+                    </button>
+                </div>
+            </header>
+            
+            <!-- Mobile Menu -->
+            <div id="mobile-menu" class="hidden md:hidden bg-gray-900 text-white p-4">
+                <a href="#" class="block py-2 text-paella-orange font-medium">Réservations</a>
+                <a href="index.html" class="block py-2 text-gray-300">Voir le site</a>
+                <button onclick="clearAllReservations()" class="block py-2 text-red-400 w-full text-left">Tout effacer</button>
+            </div>
+            
+            <!-- Stats Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-4 p-6 bg-gray-50">
+                <div class="bg-white p-4 rounded-xl shadow-sm border border-gray-200">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm text-gray-500">Total Réservations</p>
+                            <p class="text-2xl font-bold text-gray-900" id="stat-total">0</p>
+                        </div>
+                        <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center">
+                            <i data-lucide="calendar" class="w-6 h-6 text-blue-600"></i>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white p-4 rounded-xl shadow-sm border border-gray-200">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm text-gray-500">Aujourd'hui</p>
+                            <p class="text-2xl font-bold text-gray-900" id="stat-today">0</p>
+                        </div>
+                        <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center">
+                            <i data-lucide="calendar-check" class="w-6 h-6 text-green-600"></i>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white p-4 rounded-xl shadow-sm border border-gray-200">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm text-gray-500">Sur place</p>
+                            <p class="text-2xl font-bold text-gray-900" id="stat-surplace">0</p>
+                        </div>
+                        <div class="w-12 h-12 bg-orange-100 rounded-lg flex items-center justify-center">
+                            <i data-lucide="armchair" class="w-6 h-6 text-orange-600"></i>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white p-4 rounded-xl shadow-sm border border-gray-200">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm text-gray-500">À emporter</p>
+                            <p class="text-2xl font-bold text-gray-900" id="stat-emporter">0</p>
+                        </div>
+                        <div class="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center">
+                            <i data-lucide="shopping-bag" class="w-6 h-6 text-purple-600"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Filters -->
+            <div class="px-6 pb-4 bg-gray-50 flex flex-wrap gap-2">
+                <button onclick="filterByStatus('all')" class="filter-btn active px-4 py-2 rounded-full bg-gray-900 text-white text-sm font-medium transition" data-filter="all">
+                    Toutes
+                </button>
+                <button onclick="filterByStatus('confirmed')" class="filter-btn px-4 py-2 rounded-full bg-white text-gray-700 border border-gray-300 text-sm font-medium transition hover:bg-gray-50" data-filter="confirmed">
+                    Confirmées
+                </button>
+                <button onclick="filterByStatus('pending')" class="filter-btn px-4 py-2 rounded-full bg-white text-gray-700 border border-gray-300 text-sm font-medium transition hover:bg-gray-50" data-filter="pending">
+                    En attente
+                </button>
+                <button onclick="filterByStatus('cancelled')" class="filter-btn px-4 py-2 rounded-full bg-white text-gray-700 border border-gray-300 text-sm font-medium transition hover:bg-gray-50" data-filter="cancelled">
+                    Annulées
+                </button>
+            </div>
+            
+            <!-- Reservations Table -->
+            <div class="flex-1 overflow-auto p-6 bg-gray-50">
+                <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left">
+                            <thead class="bg-gray-50 border-b border-gray-200">
+                                <tr>
+                                    <th class="px-6 py-4 font-semibold text-gray-900">Date/Heure</th>
+                                    <th class="px-6 py-4 font-semibold text-gray-900">Client</th>
+                                    <th class="px-6 py-4 font-semibold text-gray-900">Type</th>
+                                    <th class="px-6 py-4 font-semibold text-gray-900">Personnes</th>
+                                    <th class="px-6 py-4 font-semibold text-gray-900">Statut</th>
+                                    <th class="px-6 py-4 font-semibold text-gray-900 text-right">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="reservations-table-body" class="divide-y divide-gray-200">
+                                <!-- Rows will be injected here -->
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <!-- Empty State -->
+                    <div id="empty-state" class="hidden p-12 text-center">
+                        <i data-lucide="inbox" class="w-16 h-16 text-gray-300 mx-auto mb-4"></i>
+                        <p class="text-gray-500 text-lg">Aucune réservation trouvée</p>
+                        <p class="text-gray-400 text-sm mt-1">Les nouvelles réservations apparaîtront ici</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Reservation Detail Modal -->
+    <div id="detail-modal" class="fixed inset-0 z-50 hidden">
+        <div class="absolute inset-0 bg-black/60 backdrop-blur-sm" onclick="closeDetailModal()"></div>
+        <div class="absolute inset-0 flex items-center justify-center p-4 pointer-events-none">
+            <div class="bg-white rounded-2xl shadow-2xl max-w-lg w-full pointer-events-auto max-h-[90vh] overflow-y-auto">
+                <div class="p-6 border-b flex justify-between items-center bg-gray-50">
+                    <h3 class="text-xl font-bold text-gray-900">Détails de la Réservation</h3>
+                    <button onclick="closeDetailModal()" class="text-gray-500 hover:text-gray-700">
+                        <i data-lucide="x" class="w-6 h-6"></i>
+                    </button>
+                </div>
+                
+                <div id="detail-content" class="p-6 space-y-4">
+                    <!-- Content injected by JS -->
+                </div>
+                
+                <div class="p-6 border-t bg-gray-50 flex gap-3 justify-end">
+                    <button onclick="updateStatus('cancelled')" class="px-4 py-2 text-red-600 border border-red-600 rounded-lg hover:bg-red-50 transition">
+                        Annuler
+                    </button>
+                    <button onclick="updateStatus('confirmed')" class="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition">
+                        Confirmer
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let reservations = [];
+        let currentDetailId = null;
+        let currentFilter = 'all';
+        
+        // Load reservations from localStorage
+        function loadReservations() {
+            const stored = localStorage.getItem('paella_reservations');
+            if (stored) {
+                reservations = JSON.parse(stored);
+            }
+            renderReservations();
+            updateStats();
+        }
+        
+        // Save to localStorage
+        function saveReservations() {
+            localStorage.setItem('paella_reservations', JSON.stringify(reservations));
+            renderReservations();
+            updateStats();
+        }
+        
+        // Render table
+        function renderReservations() {
+            const tbody = document.getElementById('reservations-table-body');
+            const emptyState = document.getElementById('empty-state');
+            
+            let filtered = reservations;
+            
+            // Apply status filter
+            if (currentFilter !== 'all') {
+                filtered = filtered.filter(r => r.status === currentFilter);
+            }
+            
+            // Apply search filter
+            const searchTerm = document.getElementById('search-input').value.toLowerCase();
+            if (searchTerm) {
+                filtered = filtered.filter(r => 
+                    r.name.toLowerCase().includes(searchTerm) || 
+                    r.phone.includes(searchTerm) ||
+                    r.date.includes(searchTerm)
+                );
+            }
+            
+            // Sort by date desc
+            filtered.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+            
+            if (filtered.length === 0) {
+                tbody.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+            
+            emptyState.classList.add('hidden');
+            
+            tbody.innerHTML = filtered.map(res => {
+                const statusClasses = {
+                    'confirmed': 'status-confirmed',
+                    'pending': 'status-pending',
+                    'cancelled': 'status-cancelled'
+                };
+                
+                const statusLabels = {
+                    'confirmed': 'Confirmée',
+                    'pending': 'En attente',
+                    'cancelled': 'Annulée'
+                };
+                
+                const typeLabels = {
+                    'sur-place': 'Sur place',
+                    'emporter': 'À emporter'
+                };
+                
+                return `
+                    <tr class="hover:bg-gray-50 transition fade-in cursor-pointer" onclick="showDetail(${res.id})">
+                        <td class="px-6 py-4">
+                            <div class="font-medium text-gray-900">${res.date}</div>
+                            <div class="text-sm text-gray-500">${res.time}</div>
+                        </td>
+                        <td class="px-6 py-4">
+                            <div class="font-medium text-gray-900">${res.name}</div>
+                            <div class="text-sm text-gray-500">${res.phone}</div>
+                        </td>
+                        <td class="px-6 py-4">
+                            <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-medium ${res.type === 'sur-place' ? 'bg-orange-100 text-orange-700' : 'bg-purple-100 text-purple-700'}">
+                                <i data-lucide="${res.type === 'sur-place' ? 'armchair' : 'shopping-bag'}" class="w-3 h-3"></i>
+                                ${typeLabels[res.type]}
+                            </span>
+                        </td>
+                        <td class="px-6 py-4 text-gray-900 font-medium">
+                            ${res.guests} personne${res.guests > 1 ? 's' : ''}
+                        </td>
+                        <td class="px-6 py-4">
+                            <span class="px-3 py-1 rounded-full text-xs font-medium ${statusClasses[res.status]}">
+                                ${statusLabels[res.status]}
+                            </span>
+                        </td>
+                        <td class="px-6 py-4 text-right">
+                            <button onclick="event.stopPropagation(); showDetail(${res.id})" class="text-paella-orange hover:text-paella-red font-medium text-sm">
+                                Voir détails
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+            
+            lucide.createIcons();
+        }
+        
+        // Update statistics
+        function updateStats() {
+            const today = new Date().toISOString().split('T')[0];
+            
+            document.getElementById('stat-total').textContent = reservations.length;
+            document.getElementById('stat-today').textContent = reservations.filter(r => r.date === today).length;
+            document.getElementById('stat-surplace').textContent = reservations.filter(r => r.type === 'sur-place').length;
+            document.getElementById('stat-emporter').textContent = reservations.filter(r => r.type === 'emporter').length;
+        }
+        
+        // Filter by status
+        function filterByStatus(status) {
+            currentFilter = status;
+            
+            // Update buttons
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                if (btn.dataset.filter === status) {
+                    btn.classList.add('bg-gray-900', 'text-white');
+                    btn.classList.remove('bg-white', 'text-gray-700', 'border');
+                } else {
+                    btn.classList.remove('bg-gray-900', 'text-white');
+                    btn.classList.add('bg-white', 'text-gray-700', 'border', 'border-gray-300');
+                }
+            });
+            
+            renderReservations();
+        }
+        
+        // Filter by search
+        function filterReservations() {
+            renderReservations();
+        }
+        
+        // Show detail modal
+        function showDetail(id) {
+            currentDetailId = id;
+            const res = reservations.find(r => r.id === id);
+            if (!res) return;
+            
+            const statusLabels = {
+                'confirmed': 'Confirmée',
+                'pending': 'En attente',
+                'cancelled': 'Annulée'
+            };
+            
+            const typeLabels = {
+                'sur-place': 'Sur place',
+                'emporter': 'À emporter'
+            };
+            
+            const content = document.getElementById('detail-content');
+            content.innerHTML = `
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label class="text-sm text-gray-500">Nom</label>
+                        <p class="font-medium text-gray-900">${res.name}</p>
+                    </div>
+                    <div>
+                        <label class="text-sm text-gray-500">Téléphone</label>
+                        <p class="font-medium text-gray-900">${res.phone}</p>
+                    </div>
+                    <div>
+                        <label class="text-sm text-gray-500">Date</label>
+                        <p class="font-medium text-gray-900">${res.date}</p>
+                    </div>
+                    <div>
+                        <label class="text-sm text-gray-500">Heure</label>
+                        <p class="font-medium text-gray-900">${res.time}</p>
+                    </div>
+                    <div>
+                        <label class="text-sm text-gray-500">Type</label>
+                        <p class="font-medium text-gray-900">${typeLabels[res.type]}</p>
+                    </div>
+                    <div>
+                        <label class="text-sm text-gray-500">Personnes</label>
+                        <p class="font-medium text-gray-900">${res.guests}</p>
+                    </div>
+                </div>
+                
+                <div class="mt-4">
+                    <label class="text-sm text-gray-500">Statut actuel</label>
+                    <p class="font-medium ${res.status === 'confirmed' ? 'text-green-600' : res.status === 'cancelled' ? 'text-red-600' : 'text-yellow-600'}">
+                        ${statusLabels[res.status]}
+                    </p>
+                </div>
+                
+                <div class="mt-4 p-4 bg-gray-50 rounded-lg">
+                    <label class="text-sm text-gray-500">Reçue le</label>
+                    <p class="font-medium text-gray-900">${new Date(res.createdAt).toLocaleString('fr-FR')}</p>
+                </div>
+                
+                ${res.notes ? `
+                <div class="mt-4">
+                    <label class="text-sm text-gray-500">Notes</label>
+                    <p class="text-gray-700">${res.notes}</p>
+                </div>
+                ` : ''}
+            `;
+            
+            document.getElementById('detail-modal').classList.remove('hidden');
+        }
+        
+        function closeDetailModal() {
+            document.getElementById('detail-modal').classList.add('hidden');
+            currentDetailId = null;
+        }
+        
+        // Update status
+        function updateStatus(status) {
+            if (!currentDetailId) return;
+            
+            const res = reservations.find(r => r.id === currentDetailId);
+            if (res) {
+                res.status = status;
+                saveReservations();
+                closeDetailModal();
+                
+                // Show notification
+                const toast = document.createElement('div');
+                toast.className = 'fixed bottom-4 right-4 bg-gray-900 text-white px-6 py-3 rounded-lg shadow-2xl z-50 flex items-center gap-3';
+                toast.innerHTML = `
+                    <i data-lucide="check-circle" class="w-5 h-5 text-green-400"></i>
+                    <span>Réservation ${status === 'confirmed' ? 'confirmée' : 'annulée'}</span>
+                `;
+                document.body.appendChild(toast);
+                setTimeout(() => toast.remove(), 3000);
+                lucide.createIcons();
+            }
+        }
+        
+        // Clear all
+        function clearAllReservations() {
+            if (confirm('Êtes-vous sûr de vouloir supprimer toutes les réservations ?')) {
+                reservations = [];
+                saveReservations();
+            }
+        }
+        
+        // Export CSV
+        function exportReservations() {
+            if (reservations.length === 0) {
+                alert('Aucune réservation à exporter');
+                return;
+            }
+            
+            const headers = ['ID', 'Nom', 'Téléphone', 'Date', 'Heure', 'Type', 'Personnes', 'Statut', 'Créée le'];
+            const rows = reservations.map(r => [
+                r.id,
+                r.name,
+                r.phone,
+                r.date,
+                r.time,
+                r.type,
+                r.guests,
+                r.status,
+                new Date(r.createdAt).toLocaleString('fr-FR')
+            ]);
+            
+            const csv = [headers.join(','), ...rows.map(r => r.join(','))].join('\n');
+            const blob = new Blob([csv], { type: 'text/csv' });
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `reservations-paella-${new Date().toISOString().split('T')[0]}.csv`;
+            a.click();
+        }
+        
+        // Mobile menu
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+        
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            loadReservations();
+            
+            // Check for new reservations every 5 seconds
+            setInterval(() => {
+                const stored = localStorage.getItem('paella_reservations');
+                if (stored) {
+                    const newReservations = JSON.parse(stored);
+                    if (JSON.stringify(newReservations) !== JSON.stringify(reservations)) {
+                        reservations = newReservations;
+                        renderReservations();
+                        updateStats();
+                    }
+                }
+            }, 5000);
+        });
+        
+        lucide.createIcons();
+    </script>
+</body>
+</html>

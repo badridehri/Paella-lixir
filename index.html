@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lotfi Paella Élixir - Restaurant Fruits de Mer | El Biar</title>
+    <link rel="shortcut icon" href="https://scontent.falg6-1.fna.fbcdn.net/v/t39.30808-1/515039799_1277985140706569_8816093103196920892_n.jpg?stp=dst-jpg_s200x200_tt6&_nc_cat=100&ccb=1-7&_nc_sid=2d3e12&_nc_ohc=RJxdvDLUti4Q7kNvwGjhzoB&_nc_oc=AdqSvsX20ijBfrLTNKDzkCXbtVYvJPp2UNb4PHZD4OeZ47GV_i-IMJkn2s3F6EQ3Ibs&_nc_zt=24&_nc_ht=scontent.falg6-1.fna&_nc_gid=GD4Rk70nk4BP0SkRpdRtUQ&_nc_ss=7a32e&oh=00_Afy2zqDlHKMYI0xYV3iKlrXCrcbqpLWfsv-DtFRnqfxEyQ&oe=69CEEAB4" type="image/x-icon">
+    <meta name="description" content="Restaurant spécialisé en paella et fruits de mer à El Biar, Algérie. Découvrez nos plats authentiques et réservez en ligne.">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        paella: {
+                            orange: '#EA580C',
+                            red: '#DC2626',
+                            blue: '#0369A1',
+                            cream: '#FFFBEB',
+                            gold: '#F59E0B'
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['Playfair Display', 'serif'],
+                        sans: ['Inter', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        .fade-in-up {
+            animation: fadeInUp 0.8s ease-out forwards;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+        
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .slide-in-left {
+            animation: slideInLeft 0.8s ease-out forwards;
+            opacity: 0;
+            transform: translateX(-50px);
+        }
+        
+        @keyframes slideInLeft {
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        .scale-in {
+            animation: scaleIn 0.5s ease-out forwards;
+            opacity: 0;
+            transform: scale(0.9);
+        }
+        
+        @keyframes scaleIn {
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+        
+        .hero-pattern {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('http://static.photos/food/1200x630/42');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+        
+        .menu-category.active {
+            background-color: #EA580C;
+            color: white;
+        }
+        
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+        }
+        
+        .star-rating {
+            color: #F59E0B;
+        }
+        
+        .scroll-hidden::-webkit-scrollbar {
+            display: none;
+        }
+        
+        .scroll-hidden {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        
+        .loader {
+            border: 3px solid #f3f3f3;
+            border-top: 3px solid #EA580C;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body class="font-sans text-gray-800 bg-gray-50">
+
+    <!-- Navigation Sticky -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 bg-white/95 backdrop-blur-md shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex items-center space-x-2">
+                    <i data-lucide="shell" class="w-8 h-8 text-paella-orange"></i>
+                    <span class="font-serif text-2xl font-bold text-gray-900">Lotfi Paella <span class="text-paella-orange">Élixir</span></span>
+                </div>
+                
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#accueil" class="text-gray-700 hover:text-paella-orange font-medium transition">Accueil</a>
+                    <a href="#menu" class="text-gray-700 hover:text-paella-orange font-medium transition">Menu</a>
+                    <a href="#a-propos" class="text-gray-700 hover:text-paella-orange font-medium transition">À propos</a>
+                    <a href="#galerie" class="text-gray-700 hover:text-paella-orange font-medium transition">Galerie</a>
+                    <a href="#avis" class="text-gray-700 hover:text-paella-orange font-medium transition">Avis</a>
+                    <button onclick="openReservationModal()" class="bg-paella-orange text-white px-6 py-2 rounded-full font-medium hover:bg-paella-red transition shadow-lg hover:shadow-xl transform hover:-translate-y-0.5">
+                        Réserver
+                    </button>
+                </div>
+                
+                <div class="flex items-center md:hidden space-x-4">
+                    <button onclick="toggleCart()" class="relative p-2 text-gray-700">
+                        <i data-lucide="shopping-bag" class="w-6 h-6"></i>
+                        <span id="cart-count" class="absolute -top-1 -right-1 bg-paella-red text-white text-xs rounded-full w-5 h-5 flex items-center justify-center hidden">0</span>
+                    </button>
+                    <button onclick="toggleMobileMenu()" class="p-2 text-gray-700">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t">
+            <div class="px-4 pt-2 pb-4 space-y-1">
+                <a href="#accueil" class="block px-3 py-2 text-gray-700 hover:bg-paella-cream hover:text-paella-orange rounded-md">Accueil</a>
+                <a href="#menu" class="block px-3 py-2 text-gray-700 hover:bg-paella-cream hover:text-paella-orange rounded-md">Menu</a>
+                <a href="#a-propos" class="block px-3 py-2 text-gray-700 hover:bg-paella-cream hover:text-paella-orange rounded-md">À propos</a>
+                <a href="#galerie" class="block px-3 py-2 text-gray-700 hover:bg-paella-cream hover:text-paella-orange rounded-md">Galerie</a>
+                <a href="#avis" class="block px-3 py-2 text-gray-700 hover:bg-paella-cream hover:text-paella-orange rounded-md">Avis</a>
+                <button onclick="openReservationModal()" class="w-full mt-2 bg-paella-orange text-white px-4 py-2 rounded-md font-medium">Réserver une table</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="accueil" class="hero-pattern min-h-screen flex items-center justify-center relative">
+        <div class="absolute inset-0 bg-gradient-to-b from-black/60 via-black/40 to-black/60"></div>
+        <div class="relative z-10 text-center text-white px-4 max-w-4xl mx-auto">
+            <div class="mb-6 inline-flex items-center bg-white/20 backdrop-blur-md rounded-full px-4 py-2 border border-white/30 fade-in-up">
+                <i data-lucide="star" class="w-4 h-4 text-yellow-400 fill-yellow-400 mr-1"></i>
+                <span class="font-semibold">4.6/5</span>
+                <span class="mx-2 text-white/70">|</span>
+                <span class="text-sm">122 avis Google</span>
+            </div>
+            
+            <h1 class="font-serif text-5xl md:text-7xl font-bold mb-6 leading-tight fade-in-up" style="animation-delay: 0.2s">
+                Lotfi Paella <span class="text-paella-orange">Élixir</span>
+            </h1>
+            
+            <p class="text-xl md:text-2xl mb-8 text-gray-200 font-light fade-in-up" style="animation-delay: 0.4s">
+                L'authenticité de la paella aux saveurs de la mer Méditerranée
+            </p>
+            
+            <div class="flex flex-col sm:flex-row gap-4 justify-center fade-in-up" style="animation-delay: 0.6s">
+                <a href="#menu" class="bg-paella-orange text-white px-8 py-4 rounded-full font-semibold text-lg hover:bg-paella-red transition shadow-lg hover:shadow-xl transform hover:-translate-y-1 flex items-center justify-center gap-2">
+                    <i data-lucide="utensils" class="w-5 h-5"></i>
+                    Voir le menu
+                </a>
+                <button onclick="openReservationModal()" class="bg-white text-gray-900 px-8 py-4 rounded-full font-semibold text-lg hover:bg-gray-100 transition shadow-lg hover:shadow-xl transform hover:-translate-y-1 flex items-center justify-center gap-2">
+                    <i data-lucide="calendar-check" class="w-5 h-5"></i>
+                    Réserver en ligne
+                </button>
+            </div>
+        </div>
+        
+        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <i data-lucide="chevron-down" class="w-8 h-8 text-white/70"></i>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="font-serif text-4xl md:text-5xl font-bold text-gray-900 mb-4">Notre Menu</h2>
+                <p class="text-gray-600 text-lg max-w-2xl mx-auto">Découvrez nos spécialités de fruits de mer et paellas préparées avec passion</p>
+            </div>
+            
+            <!-- Category Filter -->
+            <div class="flex flex-wrap justify-center gap-3 mb-12">
+                <button onclick="filterMenu('all')" class="menu-category active px-6 py-2 rounded-full border-2 border-paella-orange font-medium transition-all" data-category="all">
+                    Tout
+                </button>
+                <button onclick="filterMenu('paella')" class="menu-category px-6 py-2 rounded-full border-2 border-paella-orange text-paella-orange font-medium transition-all hover:bg-paella-orange hover:text-white" data-category="paella">
+                    Paella
+                </button>
+                <button onclick="filterMenu('soupes')" class="menu-category px-6 py-2 rounded-full border-2 border-paella-orange text-paella-orange font-medium transition-all hover:bg-paella-orange hover:text-white" data-category="soupes">
+                    Soupes
+                </button>
+                <button onclick="filterMenu('salades')" class="menu-category px-6 py-2 rounded-full border-2 border-paella-orange text-paella-orange font-medium transition-all hover:bg-paella-orange hover:text-white" data-category="salades">
+                    Salades
+                </button>
+                <button onclick="filterMenu('boureks')" class="menu-category px-6 py-2 rounded-full border-2 border-paella-orange text-paella-orange font-medium transition-all hover:bg-paella-orange hover:text-white" data-category="boureks">
+                    Boureks
+                </button>
+                <button onclick="filterMenu('desserts')" class="menu-category px-6 py-2 rounded-full border-2 border-paella-orange text-paella-orange font-medium transition-all hover:bg-paella-orange hover:text-white" data-category="desserts">
+                    Desserts
+                </button>
+                <button onclick="filterMenu('boissons')" class="menu-category px-6 py-2 rounded-full border-2 border-paella-orange text-paella-orange font-medium transition-all hover:bg-paella-orange hover:text-white" data-category="boissons">
+                    Boissons
+                </button>
+            </div>
+            
+            <!-- Menu Grid -->
+            <div id="menu-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Menu items will be injected here by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="a-propos" class="py-20 bg-paella-cream">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="relative">
+                    <img src="cf5c118c-ce53-44ca-a9f9-8e374ae94f06.png" alt="Intérieur du restaurant" class="rounded-2xl shadow-2xl w-full object-cover h-96">
+                    <div class="absolute -bottom-6 -right-6 bg-white p-6 rounded-xl shadow-xl hidden md:block">
+                        <div class="flex items-center gap-4">
+                            <div class="bg-paella-orange/10 p-3 rounded-full">
+                                <i data-lucide="award" class="w-8 h-8 text-paella-orange"></i>
+                            </div>
+                            <div>
+                                <p class="font-bold text-gray-900">Depuis 2010</p>
+                                <p class="text-sm text-gray-600">Tradition culinaire</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div>
+                    <h2 class="font-serif text-4xl font-bold text-gray-900 mb-6">Notre Histoire</h2>
+                    <p class="text-gray-700 mb-6 text-lg leading-relaxed">
+                        Lotfi Paella Élixir vous invite à découvrir l'authenticité de la cuisine méditerranéenne au cœur d'El Biar. Notre chef passionné sélectionne chaque jour les meilleurs fruits de mer pour vous offrir une expérience gastronomique unique.
+                    </p>
+                    <p class="text-gray-700 mb-8 text-lg leading-relaxed">
+                        De notre paella traditionnelle cuite sur feu de bois à nos soupes de poisson parfumées, chaque plat raconte l'histoire de notre amour pour la mer et ses trésors.
+                    </p>
+                    
+                    <div class="space-y-4 mb-8">
+                        <div class="flex items-start gap-3">
+                            <i data-lucide="map-pin" class="w-5 h-5 text-paella-orange mt-1"></i>
+                            <div>
+                                <p class="font-semibold text-gray-900">Adresse</p>
+                                <p class="text-gray-600">Q25G 954, Chem. de Val d'Hydra, El Biar, Algérie</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <i data-lucide="phone" class="w-5 h-5 text-paella-orange mt-1"></i>
+                            <div>
+                                <p class="font-semibold text-gray-900">Téléphone</p>
+                                <p class="text-gray-600">0555 18 05 47</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start gap-3">
+                            <i data-lucide="clock" class="w-5 h-5 text-paella-orange mt-1"></i>
+                            <div>
+                                <p class="font-semibold text-gray-900">Horaires d'ouverture</p>
+                                <p class="text-gray-600">Lundi - Dimanche : 11h00 - 23h00</p>
+                                <p class="text-gray-600">Vendredi : 12h00 - 23h00</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    
+                    <a href="https://maps.google.com/?q=Q25G+954+Chem.+de+Val+d'Hydra+El+Biar" target="_blank" class="inline-flex items-center gap-2 bg-paella-blue text-white px-6 py-3 rounded-full font-medium hover:bg-blue-800 transition">
+                        <i data-lucide="navigation" class="w-5 h-5"></i>
+                        Itinéraire Google Maps
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="galerie" class="py-20 bg-gray-900 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="font-serif text-4xl md:text-5xl font-bold mb-4">Galerie</h2>
+                <p class="text-gray-400 text-lg">Plongez dans l'ambiance de notre restaurant</p>
+            </div>
+            
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div class="col-span-2 row-span-2 relative group overflow-hidden rounded-xl cursor-pointer" onclick="openLightbox(0)">
+                    <img src="https://scontent.falg7-6.fna.fbcdn.net/v/t39.30808-6/615164786_1433926895112392_7075972739371390697_n.jpg?stp=cp6_dst-jpg_tt6&_nc_cat=102&ccb=1-7&_nc_sid=7b2446&_nc_ohc=uAH-EThG6N4Q7kNvwEwIraj&_nc_oc=AdpUSCq9vncYdV77mueSaYDmka2x9l21kwtd2o_BdmZ6-qMmSuxT7koROVJrG6nAFZM&_nc_zt=23&_nc_ht=scontent.falg7-6.fna&_nc_gid=n-wpeUjG33EcTo_6_4wNpA&_nc_ss=7a32e&oh=00_AfzpIK4_QEBJo3CVV92dw7CHGsosoM7etY6653NbINXq4w&oe=69CECBC1" alt="Paella" class="w-full h-full object-cover transform group-hover:scale-110 transition duration-500">
+                    <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition flex items-center justify-center">
+                        <i data-lucide="zoom-in" class="w-10 h-10 text-white"></i>
+                    </div>
+                </div>
+                <div class="relative group overflow-hidden rounded-xl cursor-pointer" onclick="openLightbox(1)">
+                    <img src="https://scontent.falg6-2.fna.fbcdn.net/v/t39.30808-6/608193005_1425644239273991_3355794981847882446_n.jpg?_nc_cat=109&ccb=1-7&_nc_sid=7b2446&_nc_ohc=jhuYd68JvV4Q7kNvwFgALL5&_nc_oc=AdpHnSlCqerjvDYS_mQINMYKVPVpR1KkVioEu6Q_-YnlbWSnqGLcqPqQJ2l4ZYNWrFc&_nc_zt=23&_nc_ht=scontent.falg6-2.fna&_nc_gid=_tcfrNnuqJ7e9xrYK7sT_A&_nc_ss=7a32e&oh=00_AfyNQNFAzZd5iYU6sYd7TcWLSn6TzDDDvJaOAMw0oxjYaw&oe=69CED653" alt="Fruits de mer" class="w-full h-64 object-cover transform group-hover:scale-110 transition duration-500">
+                    <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition flex items-center justify-center">
+                        <i data-lucide="zoom-in" class="w-8 h-8 text-white"></i>
+                    </div>
+                </div>
+                <div class="relative group overflow-hidden rounded-xl cursor-pointer" onclick="openLightbox(2)">
+                    <img src="https://scontent.falg7-1.fna.fbcdn.net/v/t39.30808-6/576121792_1381732220331860_5168449274300983993_n.jpg?stp=cp6_dst-jpg_tt6&_nc_cat=105&ccb=1-7&_nc_sid=7b2446&_nc_ohc=nz8b4Et5wo8Q7kNvwHOeIL3&_nc_oc=Adpj1uw8Z3Wp-tzDI8KfsLNcA_HAdhEmHFid1RnlQCiEQEjvjWYJ2gETGsM5BHUhAI4&_nc_zt=23&_nc_ht=scontent.falg7-1.fna&_nc_gid=tC5MO_5aaGTwqGztix2jMg&_nc_ss=7a32e&oh=00_AfyHS3Ag-NoT9S1xcAbihA83Los1Seuwh9ETfyiobDyR8A&oe=69CEDFAF" alt="Ambiance" class="w-full h-64 object-cover transform group-hover:scale-110 transition duration-500">
+                    <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition flex items-center justify-center">
+                        <i data-lucide="zoom-in" class="w-8 h-8 text-white"></i>
+                    </div>
+                </div>
+                <div class="relative group overflow-hidden rounded-xl cursor-pointer" onclick="openLightbox(3)">
+                    <img src="https://scontent.falg7-6.fna.fbcdn.net/v/t39.30808-6/571126003_1372583837913365_8775838700178350719_n.jpg?stp=cp6_dst-jpg_tt6&_nc_cat=102&ccb=1-7&_nc_sid=7b2446&_nc_ohc=K5O91gpo5tYQ7kNvwGddHqI&_nc_oc=Ado-PyWujiHoaqQjtJ1TbLvEHPCoYqnHwcuBGTUYJLh3nzpjLiTrj3Yc2kls1aS9Ias&_nc_zt=23&_nc_ht=scontent.falg7-6.fna&_nc_gid=g7FMzgE1qnyTaO4lGwuzbA&_nc_ss=7a32e&oh=00_AfxCEsDFPEjTRePAzNK5cc1HDuY3fpF9ZO9fbXpYuGPHlw&oe=69CED0B5" alt="Cuisine" class="w-full h-64 object-cover transform group-hover:scale-110 transition duration-500">
+                    <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition flex items-center justify-center">
+                        <i data-lucide="zoom-in" class="w-8 h-8 text-white"></i>
+                    </div>
+                </div>
+                <div class="relative group overflow-hidden rounded-xl cursor-pointer" onclick="openLightbox(4)">
+                    <img src="https://scontent.falg6-1.fna.fbcdn.net/v/t39.30808-6/558442280_1359556779216071_9130018641888561663_n.jpg?stp=cp6_dst-jpg_tt6&_nc_cat=100&ccb=1-7&_nc_sid=7b2446&_nc_ohc=zKyW2ENfAC8Q7kNvwHFmXY6&_nc_oc=Adp2UFyN67MCHXZzoWOYZ_DphOkwHO_dmezZ9bP5lKlR0b7yPF-I9XuzoxsCAl4YR4Q&_nc_zt=23&_nc_ht=scontent.falg6-1.fna&_nc_gid=uNRgCH5nyJWAZIn2JvVR_g&_nc_ss=7a32e&oh=00_AfxzxwjTlvrk6hGT87arSj9hcNMxxtSI2UUzh2zz6Ps74Q&oe=69CED252" alt="Boissons" class="w-full h-64 object-cover transform group-hover:scale-110 transition duration-500">
+                    <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition flex items-center justify-center">
+                        <i data-lucide="zoom-in" class="w-8 h-8 text-white"></i>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Video Section -->
+            <div class="mt-12 grid md:grid-cols-2 gap-8">
+                <div class="bg-gray-800 rounded-xl p-4">
+                    <div class="aspect-video bg-gray-700 rounded-lg flex items-center justify-center relative overflow-hidden">
+                        <video class="w-full h-full object-cover rounded-lg" poster="http://static.photos/food/640x360/6">
+                            <source src="#" type="video/mp4">
+                        </video>
+                        <button class="absolute inset-0 flex items-center justify-center bg-black/30 hover:bg-black/40 transition group">
+                            <div class="w-16 h-16 bg-paella-orange rounded-full flex items-center justify-center group-hover:scale-110 transition">
+                                <i data-lucide="play" class="w-8 h-8 text-white fill-white ml-1"></i>
+                            </div>
+                        </button>
+                    </div>
+                    <p class="mt-3 text-center text-gray-300">Préparation de la Paella Traditionnelle</p>
+                </div>
+                <div class="bg-gray-800 rounded-xl p-4">
+                    <div class="aspect-video bg-gray-700 rounded-lg flex items-center justify-center relative overflow-hidden">
+                        <video class="w-full h-full object-cover rounded-lg" poster="http://static.photos/seafood/640x360/7">
+                            <source src="#" type="video/mp4">
+                        </video>
+                        <button class="absolute inset-0 flex items-center justify-center bg-black/30 hover:bg-black/40 transition group">
+                            <div class="w-16 h-16 bg-paella-orange rounded-full flex items-center justify-center group-hover:scale-110 transition">
+                                <i data-lucide="play" class="w-8 h-8 text-white fill-white ml-1"></i>
+                            </div>
+                        </button>
+                    </div>
+                    <p class="mt-3 text-center text-gray-300">Sélection des Fruits de Mer Frais</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section id="avis" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="font-serif text-4xl md:text-5xl font-bold text-gray-900 mb-4">Avis Clients</h2>
+                <div class="flex items-center justify-center gap-2 mb-4">
+                    <div class="flex">
+                        <i data-lucide="star" class="w-6 h-6 text-yellow-400 fill-yellow-400"></i>
+                        <i data-lucide="star" class="w-6 h-6 text-yellow-400 fill-yellow-400"></i>
+                        <i data-lucide="star" class="w-6 h-6 text-yellow-400 fill-yellow-400"></i>
+                        <i data-lucide="star" class="w-6 h-6 text-yellow-400 fill-yellow-400"></i>
+                        <i data-lucide="star" class="w-6 h-6 text-yellow-400 fill-yellow-400"></i>
+                    </div>
+                    <span class="text-2xl font-bold text-gray-900">4.6/5</span>
+                    <span class="text-gray-600">(122 avis)</span>
+                </div>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8 mb-12" id="reviews-container">
+                <!-- Reviews will be injected here -->
+            </div>
+            
+            <!-- Add Review Form -->
+            <div class="max-w-2xl mx-auto bg-paella-cream rounded-2xl p-8 shadow-lg">
+                <h3 class="font-serif text-2xl font-bold text-gray-900 mb-6 text-center">Partagez votre expérience</h3>
+                <form id="review-form" onsubmit="submitReview(event)">
+                    <div class="mb-4">
+                        <label class="block text-gray-700 font-medium mb-2">Votre nom</label>
+                        <input type="text" id="reviewer-name" required class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-paella-orange focus:ring-2 focus:ring-paella-orange/20 outline-none transition">
+                    </div>
+                    <div class="mb-4">
+                        <label class="block text-gray-700 font-medium mb-2">Note</label>
+                        <div class="flex gap-2" id="star-input">
+                            <button type="button" onclick="setRating(1)" class="star-btn text-gray-300 hover:text-yellow-400 transition"><i data-lucide="star" class="w-8 h-8 fill-current"></i></button>
+                            <button type="button" onclick="setRating(2)" class="star-btn text-gray-300 hover:text-yellow-400 transition"><i data-lucide="star" class="w-8 h-8 fill-current"></i></button>
+                            <button type="button" onclick="setRating(3)" class="star-btn text-gray-300 hover:text-yellow-400 transition"><i data-lucide="star" class="w-8 h-8 fill-current"></i></button>
+                            <button type="button" onclick="setRating(4)" class="star-btn text-gray-300 hover:text-yellow-400 transition"><i data-lucide="star" class="w-8 h-8 fill-current"></i></button>
+                            <button type="button" onclick="setRating(5)" class="star-btn text-gray-300 hover:text-yellow-400 transition"><i data-lucide="star" class="w-8 h-8 fill-current"></i></button>
+                        </div>
+                        <input type="hidden" id="rating-value" value="5" required>
+                    </div>
+                    <div class="mb-6">
+                        <label class="block text-gray-700 font-medium mb-2">Votre commentaire</label>
+                        <textarea id="review-text" rows="4" required class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:border-paella-orange focus:ring-2 focus:ring-paella-orange/20 outline-none transition"></textarea>
+                    </div>
+                    <button type="submit" class="w-full bg-paella-orange text-white py-3 rounded-lg font-semibold hover:bg-paella-red transition transform hover:-translate-y-0.5 shadow-lg">
+                        Publier mon avis
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <div class="flex items-center space-x-2 mb-4">
+                        <i data-lucide="shell" class="w-8 h-8 text-paella-orange"></i>
+                        <span class="font-serif text-2xl font-bold"> <img src="" alt="">Lotfi Paella Élixir</span>
+                    </div>
+                    <p class="text-gray-400 mb-4">L'authenticité de la paella aux saveurs de la mer Méditerranée.</p>
+                    <div class="flex gap-4">
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-paella-orange transition">
+                            <i data-lucide="facebook" class="w-5 h-5"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-800 rounded-full flex items-center justify-center hover:bg-paella-orange transition">
+                            <i data-lucide="instagram" class="w-5 h-5"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold text-lg mb-4">Liens rapides</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#accueil" class="hover:text-paella-orange transition">Accueil</a></li>
+                        <li><a href="#menu" class="hover:text-paella-orange transition">Menu</a></li>
+                        <li><a href="#a-propos" class="hover:text-paella-orange transition">À propos</a></li>
+                        <li><a href="#galerie" class="hover:text-paella-orange transition">Galerie</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold text-lg mb-4">Contact</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li class="flex items-center gap-2">
+                            <i data-lucide="map-pin" class="w-4 h-4 text-paella-orange"></i>
+                            El Biar, Alger
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <i data-lucide="phone" class="w-4 h-4 text-paella-orange"></i>
+                            0555 18 05 47
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <i data-lucide="clock" class="w-4 h-4 text-paella-orange"></i>
+                            11h00 - 23h00
+                        </li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold text-lg mb-4">Newsletter</h4>
+                    <p class="text-gray-400 mb-4 text-sm">Inscrivez-vous pour recevoir nos offres spéciales</p>
+                    <form onsubmit="event.preventDefault(); alert('Merci pour votre inscription !');" class="flex gap-2">
+                        <input type="email" placeholder="Votre email" class="flex-1 px-4 py-2 rounded-lg bg-gray-800 border border-gray-700 text-white focus:border-paella-orange outline-none">
+                        <button type="submit" class="bg-paella-orange px-4 py-2 rounded-lg hover:bg-paella-red transition">
+                            <i data-lucide="send" class="w-5 h-5"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-gray-500 text-sm">&copy; 2026 Lotfi Paella Élixir. Tous droits réservés.</p>
+                <div class="flex gap-6 text-sm text-gray-500">
+                    <a href="#" class="hover:text-white transition">Mentions légales</a>
+                    <a href="#" class="hover:text-white transition">Politique de confidentialité</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Reservation Modal -->
+    <div id="reservation-modal" class="fixed inset-0 z-50 hidden">
+        <div class="absolute inset-0 bg-black/60 backdrop-blur-sm" onclick="closeReservationModal()"></div>
+        <div class="absolute inset-0 flex items-center justify-center p-4 pointer-events-none">
+            <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full max-h-[90vh] overflow-y-auto pointer-events-auto scale-in">
+                <div class="p-6 border-b flex justify-between items-center">
+                    <h3 class="font-serif text-2xl font-bold text-gray-900">Réserver une table</h3>
+                    <button onclick="closeReservationModal()" class="text-gray-500 hover:text-gray-700">
+                        <i data-lucide="x" class="w-6 h-6"></i>
+                    </button>
+                </div>
+                
+                <form id="reservation-form" onsubmit="submitReservation(event)" class="p-6 space-y-4">
+                    <div class="grid grid-cols-2 gap-4 mb-4">
+                        <button type="button" onclick="setReservationType('sur-place')" id="btn-sur-place" class="reservation-type-btn active py-3 px-4 rounded-lg border-2 border-paella-orange bg-paella-orange text-white font-medium transition text-center">
+                            <i data-lucide="armchair" class="w-5 h-5 mx-auto mb-1"></i>
+                            Sur place
+                        </button>
+                        <button type="button" onclick="setReservationType('emporter')" id="btn-emporter" class="reservation-type-btn py-3 px-4 rounded-lg border-2 border-gray-300 text-gray-600 font-medium transition text-center hover:border-paella-orange hover:text-paella-orange">
+                            <i data-lucide="shopping-bag" class="w-5 h-5 mx-auto mb-1"></i>
+                            À emporter
+                        </button>
+                    </div>
+                    <input type="hidden" id="reservation-type" value="sur-place">
+                    
+                    <div>
+                        <label class="block text-gray-700 font-medium mb-1">Nom complet *</label>
+                        <input type="text" id="res-name" required class="w-full px-4 py-2 rounded-lg border border-gray-300 focus:border-paella-orange focus:ring-2 focus:ring-paella-orange/20 outline-none transition">
+                    </div>
+                    
+                    <div>
+                        <label class="block text-gray-700 font-medium mb-1">Téléphone *</label>
+                        <input type="tel" id="res-phone" required placeholder="0555 18 05 47" class="w-full px-4 py-2 rounded-lg border border-gray-300 focus:border-paella-orange focus:ring-2 focus:ring-paella-orange/20 outline-none transition">
+                    </div>
+                    
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-gray-700 font-medium mb-1">Date *</label>
+                            <input type="date" id="res-date" required class="w-full px-4 py-2 rounded-lg border border-gray-300 focus:border-paella-orange focus:ring-2 focus:ring-paella-orange/20 outline-none transition">
+                        </div>
+                        <div>
+                            <label class="block text-gray-700 font-medium mb-1">Heure *</label>
+                            <select id="res-time" required class="w-full px-4 py-2 rounded-lg border border-gray-300 focus:border-paella-orange focus:ring-2 focus:ring-paella-orange/20 outline-none transition">
+                                <option value="">Choisir</option>
+                                <option value="11:00">11:00</option>
+                                <option value="12:00">12:00</option>
+                                <option value="13:00">13:00</option>
+                                <option value="14:00">14:00</option>
+                                <option value="19:00">19:00</option>
+                                <option value="20:00">20:00</option>
+                                <option value="21:00">21:00</option>
+                                <option value="22:00">22:00</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-gray-700 font-medium mb-1">Nombre de personnes *</label>
+                        <div class="flex items-center gap-4">
+                            <button type="button" onclick="adjustGuests(-1)" class="w-10 h-10 rounded-full border border-gray-300 flex items-center justify-center hover:border-paella-orange hover:text-paella-orange transition">
+                                <i data-lucide="minus" class="w-4 h-4"></i>
+                            </button>
+                            <input type="number" id="res-guests" value="2" min="1" max="20" class="w-20 text-center px-4 py-2 rounded-lg border border-gray-300 focus:border-paella-orange outline-none">
+                            <button type="button" onclick="adjustGuests(1)" class="w-10 h-10 rounded-full border border-gray-300 flex items-center justify-center hover:border-paella-orange hover:text-paella-orange transition">
+                                <i data-lucide="plus" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div id="availability-status" class="hidden p-3 rounded-lg bg-green-50 text-green-700 text-sm flex items-center gap-2">
+                        <i data-lucide="check-circle" class="w-4 h-4"></i>
+                        <span>Créneau disponible !</span>
+                    </div>
+                    
+                    <button type="submit" id="submit-reservation" class="w-full bg-paella-orange text-white py-3 rounded-lg font-semibold hover:bg-paella-red transition flex items-center justify-center gap-2">
+                        <span>Confirmer la réservation</span>
+                        <div id="res-loader" class="loader hidden"></div>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cart Sidebar -->
+    <div id="cart-sidebar" class="fixed inset-0 z-50 hidden">
+        <div class="absolute inset-0 bg-black/50 backdrop-blur-sm" onclick="toggleCart()"></div>
+        <div class="absolute right-0 top-0 h-full w-full max-w-md bg-white shadow-2xl transform transition-transform duration-300 translate-x-full" id="cart-panel">
+            <div class="p-6 border-b flex justify-between items-center bg-paella-cream">
+                <h3 class="font-serif text-2xl font-bold text-gray-900 flex items-center gap-2">
+                    <i data-lucide="shopping-bag" class="w-6 h-6 text-paella-orange"></i>
+                    Votre commande
+                </h3>
+                <button onclick="toggleCart()" class="text-gray-500 hover:text-gray-700">
+                    <i data-lucide="x" class="w-6 h-6"></i>
+                </button>
+            </div>
+            
+            <div id="cart-items" class="p-6 space-y-4 overflow-y-auto h-[calc(100vh-300px)]">
+                <p class="text-gray-500 text-center py-8">Votre panier est vide</p>
+            </div>
+            
+            <div class="absolute bottom-0 left-0 right-0 p-6 bg-white border-t">
+                <div class="flex justify-between mb-4 text-lg font-bold">
+                    <span>Total</span>
+                    <span id="cart-total">0 DA</span>
+                </div>
+                <button onclick="checkout()" class="w-full bg-paella-orange text-white py-3 rounded-lg font-semibold hover:bg-paella-red transition">
+                    Commander maintenant
+                </button>
+                <button onclick="toggleCart()" class="w-full mt-2 text-gray-600 py-2 hover:text-gray-900 transition">
+                    Continuer mes achats
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Lightbox -->
+    <div id="lightbox" class="fixed inset-0 z-50 hidden bg-black/95 flex items-center justify-center">
+        <button onclick="closeLightbox()" class="absolute top-4 right-4 text-white/70 hover:text-white p-2">
+            <i data-lucide="x" class="w-8 h-8"></i>
+        </button>
+        <button onclick="changeImage(-1)" class="absolute left-4 text-white/70 hover:text-white p-2">
+            <i data-lucide="chevron-left" class="w-10 h-10"></i>
+        </button>
+        <img id="lightbox-img" src="" alt="" class="max-h-[90vh] max-w-[90vw] object-contain">
+        <button onclick="changeImage(1)" class="absolute right-4 text-white/70 hover:text-white p-2">
+            <i data-lucide="chevron-right" class="w-10 h-10"></i>
+        </button>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-4 right-4 bg-gray-900 text-white px-6 py-3 rounded-lg shadow-2xl transform translate-y-20 opacity-0 transition-all duration-300 z-50 flex items-center gap-3">
+        <i data-lucide="check-circle" class="w-5 h-5 text-green-400"></i>
+        <span id="toast-message">Opération réussie</span>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>
